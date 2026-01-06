@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভোট দিবো ধানের শীষে দেশ গড়বো মিলেমিশে - প্রোফাইল ফ্রেম মেকার</title>
+
+    <meta property="og:title" content="ভোট দিবো ধানের শীষে দেশ গড়বো মিলেমিশে - প্রোফাইল ফ্রেম মেকার">
+    <meta property="og:description" content="এক ক্লিকেই আপনার প্রোফাইল ছবির জন্য চমৎকার ফ্রেম তৈরি করুন।">
+    <meta property="og:image" content="https://i.postimg.cc/593H4ZDM/20260106-144919.png">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+        
+        body { font-family: 'Hind Siliguri', sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; }
+        .main-card { background: #ffffff; max-width: 550px; margin: auto; padding: 25px; border-radius: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); text-align: center; }
+        .logo { width: 70px; height: 70px; margin-bottom: 10px; border-radius: 50%; border: 2px solid #1a73e8; }
+        h2 { color: #1a73e8; margin: 5px 0; }
+        
+        /* ভিডিও সেকশন স্টাইল */
+        .video-card {
+            width: 100%;
+            margin: 15px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #000;
+            border: 2px solid #1a73e8;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 রেশিও */
+            height: 0;
+        }
+        .video-card iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+
+        .canvas-wrapper { margin: 20px auto; border: 4px solid #f0f0f0; border-radius: 15px; overflow: hidden; background: #fff; line-height: 0; }
+        
+        .button-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .btn { padding: 12px; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 5px; }
+        
+        .btn-upload { background: #1a73e8; color: white; }
+        .btn-download { background: #28a745; color: white; }
+        .btn-share { background: #3b5998; color: white; grid-column: span 2; }
+        .btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+        #upload-input { display: none; }
+        .footer { margin-top: 20px; font-size: 12px; color: #888; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <img src="https://i.postimg.cc/593H4ZDM/20260106-144919.png" alt="Logo" class="logo">
+    <h2>ভোট দিবো ধানের শীষে🌾</h2>
+
+    <div class="video-card">
+        <iframe src="https://streamable.com/e/tlma5z?autoplay=1&muted=1" 
+                frameborder="0" width="100%" height="100%" allowfullscreen 
+                allow="autoplay" style="width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;">
+        </iframe>
+    </div>
+    <p>আসন্ন ত্রয়োদশ জাতীয় সংসদ নির্বাচনে বাংলাদেশ জাতীয়তাবাদী দল বিএনপি মনোনিত সংসদ সদস্য পদপ্রার্থী ৩৮বগুড়া-৩ (আদমদীঘি-দুপচাঁচিয়া) আসনে আলহাজ্ব আব্দুল মহিত তালুকদার'কে সমর্থন জানাতে,আপনার ছবিটি আপলোড করে ফ্রেমের সাথে অ্যাডজাস্ট করে ছবিটি ডাউনলোড করে আপনার সোস্যাল মিডিয়ার প্রোফাইল পিকচার দিন। ভোট দিবো ধানের শীষে দেশ গড়বো মিলেমিশে।</p>
+
+    <div class="canvas-wrapper">
+        <canvas id="mainCanvas" width="1024" height="1024"></canvas>
+    </div>
+
+    <div class="button-group">
+        <input type="file" id="upload-input" accept="image/*">
+        <button class="btn btn-upload" onclick="document.getElementById('upload-input').click()">📷 ছবি বাছুন</button>
+        <button class="btn btn-download" id="download-btn">💾 সেভ করুন</button>
+        <button class="btn btn-share" id="share-btn">🚀 বন্ধুদের সাথে শেয়ার করুন</button>
+    </div>
+
+    <div class="footer">© ভোট দিবো ধানের শীষে দেশ গড়বো মিলেমিশে।</div>
+</div>
+
+<script>
+    const canvas = new fabric.Canvas('mainCanvas', { 
+        width: 1024, 
+        height: 1024, 
+        backgroundColor: '#fff',
+        preserveObjectStacking: true 
+    });
+
+    // ক্যানভাস রেসপন্সিভ করা
+    function resize() {
+        const scale = document.querySelector('.canvas-wrapper').clientWidth / 1024;
+        canvas.setZoom(scale);
+        canvas.setDimensions({ width: 1024 * scale, height: 1024 * scale });
+    }
+    window.onresize = resize; resize();
+
+    // ফ্রেম লোড (আপনার দেওয়া নতুন লিঙ্ক অনুযায়ী)
+    const frameUrl = 'https://i.postimg.cc/593H4ZDM/20260106-144919.png';
+    fabric.Image.fromURL(frameUrl, function(img) {
+        img.scaleToWidth(1024);
+        img.set({ left: 0, top: 0, selectable: false, evented: false });
+        canvas.setOverlayImage(img, canvas.renderAll.bind(canvas));
+    }, { crossOrigin: 'anonymous' });
+
+    let userUploadedImg = null;
+
+    // ছবি আপলোড
+    document.getElementById('upload-input').onchange = function(e) {
+        const reader = new FileReader();
+        reader.onload = function(f) {
+            fabric.Image.fromURL(f.target.result, function(img) {
+                if(userUploadedImg) canvas.remove(userUploadedImg);
+                
+                userUploadedImg = img;
+                img.scaleToWidth(1024);
+                img.set({ 
+                    left: 512, 
+                    top: 512, 
+                    originX: 'center', 
+                    originY: 'center', 
+                    cornerSize: 40,
+                    transparentCorners: false,
+                    cornerColor: '#1a73e8'
+                });
+                
+                canvas.add(img).sendToBack(img).setActiveObject(img);
+            });
+        };
+        reader.readAsDataURL(e.target.files[0]);
+    };
+
+    // ডাউনলোড
+    document.getElementById('download-btn').onclick = function() {
+        if(!userUploadedImg) {
+            alert("অনুগ্রহ করে আগে একটি ছবি বাছুন!");
+            return;
+        }
+        const link = document.createElement('a');
+        link.download = 'bnp_profile_frame.png';
+        link.href = canvas.toDataURL({ format: 'png', multiplier: 1/canvas.getZoom() });
+        link.click();
+    };
+
+    // শেয়ার বাটন ফাংশন
+    document.getElementById('share-btn').onclick = function() {
+        const shareData = {
+            title: 'ভোট দিবো ধানের শীষে দেশ গড়বো মিলেমিশে - ফ্রেম মেকার',
+            text: 'আমি আমার প্রোফাইল ফ্রেম তৈরি করেছি, আপনিও করুন!',
+            url: window.location.href
+        };
+
+        if (navigator.share) {
+            navigator.share(shareData);
+        } else {
+            navigator.clipboard.writeText(window.location.href);
+            alert("লিঙ্কটি কপি করা হয়েছে!");
+        }
+    };
+</script>
+
+</body>
+</html>
